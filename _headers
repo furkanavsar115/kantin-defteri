@@ -1,0 +1,8 @@
+/sw.js
+  Cache-Control: no-cache
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(self)
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-FKnxPq/oKRKIJTuzZoPfH+mYhFfeId9kfkmmxFihrHY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://ntfy.sh https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
