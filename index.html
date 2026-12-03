@@ -2,7 +2,6 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FKnxPq/oKRKIJTuzZoPfH+mYhFfeId9kfkmmxFihrHY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://ntfy.sh https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kantin Veresiye Defteri</title>
@@ -478,7 +477,7 @@ const top=S.people.filter(p=>(b[p.id]||0)>0).sort((x,y)=>b[y.id]-b[x.id]);
 const cnt={};E.forEach(e=>(Array.isArray(e.items)?e.items:[]).forEach(i=>cnt[i.n]=(cnt[i.n]||0)+(+i.q||0)));
 const hot=Object.entries(cnt).sort((x,y)=>y[1]-x[1]).slice(0,5);
 return `${sumTop()}${homeCards()}${lowCard()}${reportCards()}<div class='card'><h2>Detaylar</h2><details class='mo'><summary>En çok borcu olanlar (${top.length} kişi)</summary>${top.slice(0,5).map(p=>`<button class='item' data-act='open' data-id='${esc(p.id)}'><span>${esc(nm(p))}</span><span class='ow'>${fmt(b[p.id])}</span></button>`).join('')||`<p class='mut sm'>Borcu olan yok</p>`}</details><details class='mo' style='margin-bottom:0'><summary>En çok yazılan ürünler</summary>${hot.map(([n,c])=>`<div class='row' style='justify-content:space-between'><span>${esc(n)}</span><b>${c} adet</b></div>`).join('')||`<p class='mut sm'>Ürün seçerek borç yazdıkça burada görünür.</p>`}</details></div>\n${cashCard()}`;
-}const VER='1.13.0';
+}const VER='1.13.1';
 const ICP={menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
 grid:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="4" rx="1"/><rect x="13" y="11" width="7" height="9" rx="1"/><rect x="4" y="14" width="7" height="6" rx="1"/>',
 people:'<circle cx="9" cy="8" r="3"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.8.2 4.5 1.8 4.5 4.8"/>',
@@ -612,10 +611,7 @@ obj(4+3*k,'<< /Length '+cs.length+' >>',enc(cs));
 obj(5+3*k,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 '+(3+3*k)+' 0 R >> >> /Contents '+(4+3*k)+' 0 R >>')});
 const xr=len,N=3+3*np;
 add(enc('xref\n0 '+N+'\n0000000000 65535 f \n'+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+N+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF\n'));
-const u=URL.createObjectURL(new Blob(parts,{type:'application/pdf'})),a=document.createElement('a'),d=new Date(),z=k=>String(k).padStart(2,'0');
-a.href=u;a.download='borc-listesi-'+d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'.pdf';
-document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
-toast(L.length+' kişilik borç listesi indirildi')}catch(e){toast('İndirilemedi, tekrar dene')}}
+const d=new Date(),z=k=>String(k).padStart(2,'0');saveFile(new Blob(parts,{type:'application/pdf'}),'borc-listesi-'+d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'.pdf').then(()=>toast(L.length+' kişilik borç listesi indirildi')).catch(()=>toast('İndirilemedi, tekrar dene'))}catch(e){toast('İndirilemedi, tekrar dene')}}
 const fin=v=>typeof v==='number'&&isFinite(v),str=v=>typeof v==='string'?v:'';
 const CLEAN0={
  cats:o=>str(o.name).trim()?{id:o.id,name:str(o.name).trim(),color:hex(o.color)}:null,
@@ -977,7 +973,7 @@ async function act(a,id){
   case 'addcat':{const n=(($('#cn')||{}).value||'').trim(),c=hex(($('#cc')||{}).value)||'#1f6f5c';if(!n)return toast('Kategori adı yaz');if(S.cats.some(x=>lc(nm(x))===lc(n)))return toast('Bu kategori zaten var');const o={id:uid(),name:n,color:c};if(await put('cats',o)){lastCat=o.id;render(true);toast(n+' kategorisi eklendi')}break}
   case 'wa':{const p=S.people.find(x=>x.id===pid),v=balances()[pid]||0;let n=(($('#wp')||{}).value||'').replace(/\D/g,'');if(n.length===10)n='90'+n;else if(n.length===11&&n[0]==='0')n='9'+n;if(!p||n.length<11)return toast('Geçerli bir telefon numarası yaz');(X.ph=X.ph||{})[pid]=n;xs();const m=smsMsg(p,v),u='https://wa.me/'+n+'?text='+encodeURIComponent(m);if(!window.open(u,'_blank'))location.href=u;break}
   case 'xfer':{const to=S.people.find(x=>x.id===($('#tp')||{}).value),fr=S.people.find(x=>x.id===pid),amt=Math.round(num(($('#ta')||{}).value)*100)/100,v=balances()[pid]||0;if(!to||!fr)return toast('Kişi seç');if(!(amt>0))return toast('Tutar yaz');if(amt>v)return toast('Tutar borçtan fazla olamaz');const ts=Date.now(),xf=uid();if(await put('entries',{id:uid(),pid:fr.id,kind:'odeme',label:'Devir → '+nm(to),amount:amt,ts,xf})&&await put('entries',{id:uid(),pid:to.id,kind:'borc',label:'Devir ← '+nm(fr),amount:amt,ts,xf})){render(true);toast(fmt(amt)+' devredildi')}break}
-  case 'bksh':{const t=bkj(),n='kantin-yedek-'+new Date().toISOString().slice(0,10)+'.json';try{const f=new File([t],n,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'Kantin yedeği'});else if(navigator.share)await navigator.share({title:'Kantin yedeği',text:t});else throw 0;X.bkAt=Date.now();xs();render(true)}catch(e){if(e&&e.name==='AbortError')break;await cp(t,'Yedek kopyalandı, istediğin yere yapıştır');X.bkAt=Date.now();xs();render(true)}break}
+  case 'bksh':{const t=bkj(),n='kantin-yedek-'+new Date().toISOString().slice(0,10)+'.json';try{const f=new File([t],n,{type:'application/json'});if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())await saveFile(new Blob([t],{type:'application/json'}),n);else if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'Kantin yedeği'});else if(navigator.share)await navigator.share({title:'Kantin yedeği',text:t});else throw 0;X.bkAt=Date.now();xs();render(true)}catch(e){if(e&&e.name==='AbortError')break;await cp(t,'Yedek kopyalandı, istediğin yere yapıştır');X.bkAt=Date.now();xs();render(true)}break}
   case 'pinset':{const v=($('#pn1')||{}).value||'';if(!/^\d{4,6}$/.test(v))return toast('4-6 haneli rakam gir');if(!(window.crypto&&crypto.subtle))return toast('PIN için https bağlantı gerekir');X.pinS=rs();X.pinL=v.length;X.pin=await hp(v,X.pinS);X.pf=0;X.pu=0;xs();idle();render(true);toast('PIN aktif');break}
   case 'pinoff':{if((+X.pu||0)>Date.now())return toast('Çok fazla yanlış deneme, biraz bekle');const v=($('#pn0')||{}).value||'';if(!v)return toast('Mevcut PIN’i yaz');
     if(await hp(v,X.pinS)!==X.pin){X.pf=(X.pf||0)+1;if(X.pf>=5)X.pu=Date.now()+Math.min(36e5,3e4*2**(X.pf-5));xs();return toast('PIN yanlış')}
@@ -1042,7 +1038,7 @@ async function act(a,id){
   case 'menux':menuOpen=false;render(true);break;
   case 'stab':setTab=id;render(true);break;
   case 'theme':X.th=id;xs();applyTh();render(true);break;
-  case 'shareapp':menuOpen=false;if(navigator.share)navigator.share({title:'Veresiye Defteri',url:location.href}).catch(()=>{});else cp(location.href,'Bağlantı kopyalandı');render(true);break;
+  case 'shareapp':menuOpen=false;if(location.hostname==='localhost'){toast('APK sürümünde bağlantı paylaşılamaz');render(true);break}if(navigator.share)navigator.share({title:'Veresiye Defteri',url:location.href}).catch(()=>{});else cp(location.href,'Bağlantı kopyalandı');render(true);break;
   case 'dlb2':menuOpen=false;render(true);await act('dlborc','');break;
   case 'setx':view=prevView&&prevView!=='set'?prevView:'people';render(true);scrollTo(0,0);break;
   case 'pair':pairOpen=!pairOpen;render(true);break;
@@ -1101,7 +1097,7 @@ async function act(a,id){
   case 'undosale':{const e=S.entries.find(x=>x.id===lastSale);lastSale=null;if(!e)return toast('Zaten silinmiş');S.entries=S.entries.filter(x=>x.id!==e.id);if(!lsSave([['entries',e.id]])){S.entries.push(e);return toast('Geri alınamadı')}await decStock(e.items,-1);render(true);toast('Satış geri alındı');break}
   case 'csv':{const qt=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'},who=i=>{const p=S.people.find(x=>x.id===i);return p?nm(p):'?'};
     const rows=[['Tarih','Saat','Kişi','Tür','Açıklama','Tutar']].concat([...S.entries].sort((a,b)=>a.ts-b.ts).map(e=>{const d=new Date(e.ts);return [d.toLocaleDateString('tr-TR'),d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}),qt(who(e.pid)),e.kind==='borc'?'Borç':'Ödeme',qt(e.label||''),String(Math.round((+e.amount||0)*100)/100).replace('.',',')]}));
-    const csv='\ufeff'+rows.map(r=>r.map((c,i)=>i===2||i===4||typeof c!=='string'||c[0]==='"'?c:'"'+c+'"').join(';')).join('\r\n'),u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='kantin-hareketler-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('CSV indirildi');break}
+    const csv='\ufeff'+rows.map(r=>r.map((c,i)=>i===2||i===4||typeof c!=='string'||c[0]==='"'?c:'"'+c+'"').join(';')).join('\r\n');try{await saveFile(new Blob([csv],{type:'text/csv;charset=utf-8'}),'kantin-hareketler-'+new Date().toISOString().slice(0,10)+'.csv')}catch(e){return toast('CSV kaydedilemedi')}toast('CSV indirildi');break}
   case 'delp':arm('x'+pid,async()=>{skUndo=[];const d=pid;view='people';pid=null;await delPerson(d);render(true)});break;
   }
 }
@@ -1138,7 +1134,15 @@ const cp=async(t,m)=>{try{await navigator.clipboard.writeText(t)}catch(e){const 
 const sha=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kantin'+s)))).map(b=>b.toString(16).padStart(2,'0')).join('');
 const rs=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''),hp=async(s,salt)=>{if(!salt)return sha(s);const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(s),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:150000},k,256);return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')};
 const bkj=()=>JSON.stringify({v:2,cats:S.cats,products:S.products,people:S.people,entries:S.entries,cfg:S.cfg,ph:X.ph||{},biz:X.biz||{},x:{risk:X.risk,fs:X.fs,ac:X.ac,th:X.th,lay:X.lay,alk:X.alk}});
-function dlBackup(){X.bkAt=Date.now();xs();const u=URL.createObjectURL(new Blob([bkj()],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='kantin-yedek-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Yedek dosyası indirildi')}
+async function saveFile(blob,name){
+  const C=window.Capacitor,P=C&&C.Plugins;
+  if(C&&C.isNativePlatform&&C.isNativePlatform()&&P&&P.Filesystem&&P.Share){
+    const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
+    const f=await P.Filesystem.writeFile({path:name,data:b64,directory:'CACHE'});
+    try{await P.Share.share({title:name,url:f.uri,dialogTitle:'Kaydet / paylaş'})}catch(e){if(!/cancel/i.test(String(e&&e.message||e)))throw e}
+    return}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+async function dlBackup(){try{await saveFile(new Blob([bkj()],{type:'application/json'}),'kantin-yedek-'+new Date().toISOString().slice(0,10)+'.json');X.bkAt=Date.now();xs();toast('Yedek dosyası kaydedildi')}catch(e){toast('Yedek kaydedilemedi')}}
 const waCard=p=>`<div class='card'><h2>Borç hatırlat</h2><div class='row'><input id='wp' inputmode='tel' placeholder='Telefon (isteğe bağlı)' value='${esc((X.ph||{})[p.id]||'')}'><button class='pri' data-act='wa'>${ico('chat',18)} WhatsApp</button><button data-act='sms1'>${ico('mail',18)} SMS</button></div></div>`;
 const xferCard=p=>`<div class='card'><h2>Borç devret</h2><div class='row'><select id='tp' style='flex:1;max-width:none'>${S.people.filter(x=>x.id!==p.id).map(x=>`<option value='${esc(x.id)}'>${esc(nm(x))}</option>`).join('')}</select><input id='ta' inputmode='decimal' placeholder='Tutar ₺' style='max-width:100px'></div><button class='pri' style='width:100%' data-act='xfer'>Devret</button><p class='mut sm' style='margin:8px 0 0'>Geçmiş silinmez; iki kişiye de açıklamalı hareket yazılır.</p></div>`;
 let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>6e4)lock()});
